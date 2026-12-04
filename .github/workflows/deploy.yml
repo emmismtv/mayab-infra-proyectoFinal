@@ -20,3 +20,8 @@ jobs:
           docker build -t $IMG:latest -t $IMG:${{ github.sha }} .
           docker push $IMG:latest
           docker push $IMG:${{ github.sha }}
+      - name: Redesplegar en ECS Express
+        run: |
+          aws ecs update-express-gateway-service \
+            --service-arn arn:aws:ecs:us-east-2:695313592155:service/default/infra-proyectofinal-ffc2 \
+            --primary-container '{"image": "${{ steps.ecr.outputs.registry }}/mayab/infra-proyectofinal:${{ github.sha }}"}'
